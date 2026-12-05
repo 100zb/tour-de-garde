@@ -336,8 +336,8 @@ func _scatter_bushes() -> void:
 			branch.position = branch.transform.basis.y * (length * 0.5)
 			bush.add_child(branch)
 
-## Ajoute des elements visuels simples autour du relais : une dalle au sol,
-## un anneau de renfort sur le fut, et un socle visible sous chaque
+## Ajoute des elements visuels simples autour du relais : une dalle au sol
+## et un socle visible sous chaque
 ## emplacement de tourelle (visible meme avant achat). Purement decoratif,
 ## sans collision, en dehors du NavigationRegion3D.
 func _decorate_relay_surroundings() -> void:
@@ -359,22 +359,6 @@ func _decorate_relay_surroundings() -> void:
 	foundation.material_override = foundation_material
 	foundation.position = Vector3(0.0, 0.05, 0.0)
 	decor.add_child(foundation)
-
-	var collar_mesh := CylinderMesh.new()
-	collar_mesh.top_radius = 2.0
-	collar_mesh.bottom_radius = 2.0
-	collar_mesh.height = 0.4
-
-	var collar_material := StandardMaterial3D.new()
-	collar_material.albedo_color = Color(0.3, 0.32, 0.37)
-	collar_material.metallic = 0.6
-	collar_material.roughness = 0.4
-
-	var collar := MeshInstance3D.new()
-	collar.mesh = collar_mesh
-	collar.material_override = collar_material
-	collar.position = Vector3(0.0, 3.0, 0.0)
-	decor.add_child(collar)
 
 	var pad_mesh := CylinderMesh.new()
 	pad_mesh.top_radius = 1.3

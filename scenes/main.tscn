@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/shop.gd" id="5_shop"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="6_player"]
 [ext_resource type="Script" path="res://scripts/terrain.gd" id="7_terrain"]
+[ext_resource type="PackedScene" path="res://assets/models/relay/relais_antenne.glb" id="8_relay_model"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.32, 0.24, 0.34, 1)
@@ -46,24 +47,11 @@ roughness = 0.95
 
 [sub_resource type="WorldBoundaryShape3D" id="Shape_ground"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_relay"]
-albedo_color = Color(0.36, 0.38, 0.44, 1)
-metallic = 0.5
-roughness = 0.5
-
 [sub_resource type="StandardMaterial3D" id="Mat_core"]
 albedo_color = Color(0.45, 0.85, 1, 1)
 emission_enabled = true
 emission = Color(0.35, 0.8, 1, 1)
 emission_energy_multiplier = 1.8
-
-[sub_resource type="CylinderMesh" id="Mesh_relay_base"]
-top_radius = 2.6
-bottom_radius = 3.2
-height = 1.2
-
-[sub_resource type="BoxMesh" id="Mesh_relay_tower"]
-size = Vector3(2.2, 6.5, 2.2)
 
 [sub_resource type="SphereMesh" id="Mesh_relay_core"]
 radius = 1.25
@@ -142,15 +130,7 @@ script = ExtResource("3_relay")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 shape = SubResource("Shape_relay")
 
-[node name="BaseMesh" type="MeshInstance3D" parent="NavigationRegion3D/Relay"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-mesh = SubResource("Mesh_relay_base")
-material_override = SubResource("Mat_relay")
-
-[node name="TowerMesh" type="MeshInstance3D" parent="NavigationRegion3D/Relay"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, 0)
-mesh = SubResource("Mesh_relay_tower")
-material_override = SubResource("Mat_relay")
+[node name="TowerModel" parent="NavigationRegion3D/Relay" instance=ExtResource("8_relay_model")]
 
 [node name="Core" type="MeshInstance3D" parent="NavigationRegion3D/Relay"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.6, 0)
